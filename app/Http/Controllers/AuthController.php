@@ -48,9 +48,7 @@ class AuthController extends Controller
 
         if (Auth::attempt($credentials)) {
             $user = Auth::user();
-            return $user->role === 'admin'
-                ? redirect()->route('admin.dashboard')
-                : redirect()->route('user.dashboard');
+            return $user->role === 'admin' ? redirect()->route('admin.dashboard') : redirect()->route('user.dashboard');
         }
 
         return back()->with('error', 'Invalid credentials');
