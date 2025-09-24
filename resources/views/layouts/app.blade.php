@@ -4,10 +4,12 @@
         <title>Laravel 12 Auth</title>
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     </head>
-    <body class="container py-5">
-        @if(session('error'))
-            <div class="alert alert-danger">{{ session('error') }}</div>
-        @endif
-        @yield('content')
+    <body>
+        <div class="container py-5">
+            <div class="col-4 mx-auto mt-5">
+                @yield('content')
+            </div>
+        </div>
+        
     </body>
 </html>

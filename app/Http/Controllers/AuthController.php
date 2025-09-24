@@ -16,8 +16,7 @@ class AuthController extends Controller
 
     public function registerView()
     {
-        $usersExist = User::count() > 0;
-        return view('auth.register', compact('usersExist'));
+        return view('auth.register');
     }
 
     public function registerPost(Request $request)
