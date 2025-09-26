@@ -28,11 +28,12 @@ class AuthController extends Controller
             'role' => 'required',
         ]);
 
+        $password = Hash::make($request->password);
 
         $user = User::create([
             'name' => $request->name,
             'email' => $request->email,
-            'password' => Hash::make($request->password),
+            'password' => $password,
             'role' => $request->role,
         ]);
 
