@@ -10,6 +10,9 @@ Route::get('/', function () {
 });
 
 Route::middleware('guest')->group(function () {
+    Route::get('/auth/google/redirect', [AuthController::class, 'redirectToGoogle'])->name('auth.google.redirect');
+    Route::get('/auth/google/callback', [AuthController::class, 'handleGoogleCallback'])->name('auth.google.callback');
+    
     Route::get('/login', [AuthController::class, 'loginView'])->name('login');
     Route::post('/login', [AuthController::class, 'loginPost'])->middleware('throttle:5,1')->name('login.post');
     Route::get('/register', [AuthController::class, 'registerView'])->name('register');

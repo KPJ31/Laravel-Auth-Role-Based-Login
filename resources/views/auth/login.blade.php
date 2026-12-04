@@ -1,20 +1,29 @@
-@extends('layouts.app')
+@extends('layouts.auth')
+
+@section('title', 'Sign in')
+@section('subtitle', 'Welcome back. Sign in to your account.')
 
 @section('content')
-    <h2 class="text-center mb-4">Login</h2>
+    @include('auth.google')
     <form method="POST" action="{{ route('login.post') }}">
         @csrf
-        <div class="mb-3">
-            <label for="email">Email:</label>
-            <input id="email" type="email" name="email" value="{{ old('email') }}" class="form-control" required>
+        <div class="field">
+            <label for="email">Email address</label>
+            <input id="email" type="email" name="email" value="{{ old('email') }}" maxlength="255" autocomplete="username" required @error('email') aria-invalid="true" aria-describedby="email-error" @enderror>
+            @error('email')
+                <span class="field-error" id="email-error">{{ $message }}</span>
+            @enderror
         </div>
-        <div class="mb-3">
-            <label for="password">Password:</label>
-            <input id="password" type="password" name="password" class="form-control" required>
+        <div class="field">
+            <label for="password">Password</label>
+            <input id="password" type="password" name="password"  autocomplete="current-password" required @error('password') aria-invalid="true" aria-describedby="password-error" @enderror>
+            @error('password')
+                <span class="field-error" id="password-error">{{ $message }}</span>
+            @enderror
         </div>
-        <div class="text-center">
-            <button type="submit" class="btn btn-primary">Login</button>
-            <p class="mt-3 mb-0">Don't have an account? <a href="{{ route('register') }}">Register</a></p>
+        <div class="actions">
+            <a href="{{ route('register') }}">Create account</a>
+            <button type="submit">Sign in</button>
         </div>
     </form>
 @endsection

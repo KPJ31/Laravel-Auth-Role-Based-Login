@@ -80,7 +80,7 @@ class UserSystemTest extends TestCase
         $this->actingAs(User::factory()->create(['role' => 'user']));
 
         foreach ($routes as [$method, $url]) {
-            $this->call($method, $url)->assertRedirect('/login');
+            $this->call($method, $url)->assertForbidden();
         }
 
         $this->assertDatabaseHas('users', ['id' => $target->id]);
