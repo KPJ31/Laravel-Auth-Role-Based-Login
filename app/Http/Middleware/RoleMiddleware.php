@@ -18,7 +18,6 @@ class RoleMiddleware
         if (Auth::check() && Auth::user()->role === $role) {
             return $next($request);
         }
-        // dd(Auth::user()->role);
         return redirect('/login')->with('error');
     }
 }

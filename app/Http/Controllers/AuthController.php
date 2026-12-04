@@ -22,40 +22,48 @@ class AuthController extends Controller
     public function registerPost(Request $request)
     {
         $request->validate([
-            'name' => 'required',
-            'email' => 'required|unique:users,email',
-            'password' => 'required|min:6|confirmed',
-            'role' => 'required',
+            'name' => 'required|string|max:255',
+            'email' => 'required|email|max:255|unique:users,email',
+            'password' => 'required|string|min:6|confirmed',
         ]);
-
-        $password = Hash::make($request->password);
 
         $user = User::create([
             'name' => $request->name,
             'email' => $request->email,
-            'password' => $password,
-            'role' => $request->role,
+            'password' => Hash::make($request->password),
+            'role' => 'user',
         ]);
 
         Auth::login($user);
+        $request->session()->regenerate();
+
         return redirect()->route('user.dashboard');
     }
 
     public function loginPost(Request $request)
     {
-        $credentials = $request->only('email', 'password');
+        $credentials = $request->validate([
+            'email' => 'required|email',
+            'password' => 'required|string',
+        ]);
 
         if (Auth::attempt($credentials)) {
-            $user = Auth::user();
-            return $user->role === 'admin' ? redirect()->route('admin.dashboard') : redirect()->route('user.dashboard');
+            $request->session()->regenerate();
+
+            return Auth::user()->role === 'admin'
+                ? redirect()->route('admin.dashboard')
+                : redirect()->route('user.dashboard');
         }
 
-        return back()->with('error', 'Invalid credentials');
+        return back()->withInput($request->only('email'))->with('error', 'Invalid email or password.');
     }
 
-    public function logout()
+    public function logout(Request $request)
     {
         Auth::logout();
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+
         return redirect()->route('login');
     }
 }
