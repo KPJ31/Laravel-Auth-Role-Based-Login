@@ -6,6 +6,7 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 use Laravel\Socialite\Socialite;
 
 class AuthController extends Controller
@@ -25,7 +26,7 @@ class AuthController extends Controller
         return Socialite::driver('google')->redirect();
     }
 
-    public function handleGoogleCallback()
+    public function handleGoogleCallback(Request $request)
     {
         $googleUser = Socialite::driver('google')->user();
 
@@ -36,12 +37,17 @@ class AuthController extends Controller
                 'name' => $googleUser->name,
                 'email' => $googleUser->email,
                 'google_id' => $googleUser->id,
+                'password' => Hash::make(Str::random(64)),
                 'role' => 'user',
             ]);
         }
 
         Auth::login($user);
-        return redirect()->route('user.dashboard');
+        $request->session()->regenerate();
+
+        return $user->role === 'admin'
+            ? redirect()->route('admin.dashboard')
+            : redirect()->route('user.dashboard');
     }
 
     public function registerPost(Request $request)
